@@ -213,11 +213,13 @@
       that an area contains the object times the probability of detecting it there. Effort goes where POS rises fastest, and effort
       that cannot raise POS is not spent. POSSE makes every decision of the search by this criterion.</p>
     <figure class="card fig rv">
-      <img src="assets/img/overview.png" width="2315" height="899" alt="Overview of POSSE: input, frozen perception, floor-stratified belief, decisions by the probability of success at the floor, region, and object levels, and execution by a frozen point-goal policy">
-      <figcaption class="caption"><b>Overview of POSSE.</b> Frozen perception (SAM&nbsp;3 with C-RADIOv4) segments the target in every
-        RGB&#8209;D frame, here a bed seen in a mirror and the real bed. Lifted into 3D, the reflection forms a flat cluster with little
-        support and the real bed a solid one. POSSE keeps one belief stratum per floor, and three levels read these beliefs. The
-        active level hands a point goal to a frozen point-goal policy.</figcaption>
+      <img src="assets/img/overview.png" width="2375" height="1015" alt="Overview of POSSE on the episode find a bed: input, frozen perception, cutaway renders of the two floors with the path, the decisions at the floor, region, and object levels, and execution by a frozen point-goal policy">
+      <figcaption class="caption"><b>Overview of POSSE,</b> on the episode shown at the top of the page. Frozen perception (SAM&nbsp;3 with
+        C-RADIOv4) segments the target in every RGB&#8209;D frame, here a bed seen in a mirror and the real bed. Lifted into 3D, the
+        reflection forms a flat cluster with little support and the real bed a solid one. POSSE keeps one belief stratum per floor,
+        and three levels read these beliefs: the floor level leaves the start floor at the stairs, the region level picks the frontier
+        <i>f</i>, and the object level rejects the reflection and stops at the real bed. The active level hands a point goal to a
+        frozen point-goal policy.</figcaption>
     </figure>
     <ul class="steps">
       <li style="--c:var(--floor)"><b>When to leave a floor</b>When stairs to an unvisited floor first appear on the start floor, the
