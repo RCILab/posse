@@ -1,603 +1,395 @@
-<!DOCTYPE html>
-<html lang="en" data-template-name="RCI_paper_page_template" data-template-version="1.0.0">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- =========================================================
-       RCI Template Runtime Config
-       - Central manager and render.js should use this block
-       - Content is loaded from static/data/content.json and lab.json
-       ========================================================= -->
-  <script>
-    window.RCI_TEMPLATE_CONFIG = {
-      templateName: "RCI_paper_page_template",
-      templateVersion: "1.0.0",
-      contentPath: "static/data/content.json",
-      labPath: "static/data/lab.json"
-    };
-  </script>
-
-  <!-- =========================================================
-       Runtime Metadata Block
-       - Managed by static/js/render.js
-       - Keep these tags grouped for easier maintenance
-       - Dynamic repeated tags (citation_author, article:tag, etc.)
-         should be injected by render.js
-       ========================================================= -->
-
-  <!-- Primary Meta Tags -->
-  <!-- TODO: Replace with your paper title and author names -->
-  <title id="meta-title">Academic Project Page | RCILab</title>
-  <meta id="meta-name-title" name="title" content="PAPER_TITLE - AUTHOR_NAMES">
-  <!-- TODO: Write a compelling 150-160 character description of your research -->
-  <meta id="meta-description" name="description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Add 5-10 relevant keywords for your research area -->
-  <meta id="meta-keywords" name="keywords" content="KEYWORD1, KEYWORD2, KEYWORD3, machine learning, computer vision, AI">
-  <!-- TODO: List all authors -->
-  <meta id="meta-author" name="author" content="FIRST_AUTHOR_NAME, SECOND_AUTHOR_NAME">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  <meta name="rci-template-version" content="1.0.0">
-  <meta name="rci-template-managed" content="true">
-
-  <!-- Open Graph / Facebook -->
-  <!-- TODO: Replace with your institution or lab name -->
-  <meta id="meta-og-site-name" property="og:site_name" content="INSTITUTION_OR_LAB_NAME">
-  <meta property="og:type" content="article">
-  <!-- TODO: Same as paper title above -->
-  <meta id="meta-og-title" property="og:title" content="PAPER_TITLE">
-  <!-- TODO: Same as description above -->
-  <meta id="meta-og-description" property="og:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Replace with your actual website URL -->
-  <meta id="meta-og-url" property="og:url" content="">
-  <!-- TODO: Create a 1200x630px preview image and update path -->
-  <meta id="meta-og-image" property="og:image" content="">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta id="meta-og-image-alt" property="og:image:alt" content="PAPER_TITLE - Research Preview">
-  <meta id="meta-article-published-time" property="article:published_time" content="2024-01-01T00:00:00.000Z">
-  <meta id="meta-article-section" property="article:section" content="Research">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- TODO: Replace with your lab/institution Twitter handle -->
-  <meta id="meta-twitter-site" name="twitter:site" content="@YOUR_TWITTER_HANDLE">
-  <!-- TODO: Replace with first author's Twitter handle -->
-  <meta id="meta-twitter-creator" name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
-  <!-- TODO: Same as paper title above -->
-  <meta id="meta-twitter-title" name="twitter:title" content="PAPER_TITLE">
-  <!-- TODO: Same as description above -->
-  <meta id="meta-twitter-description" name="twitter:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Same as social preview image above -->
-  <meta id="meta-twitter-image" name="twitter:image" content="">
-  <meta id="meta-twitter-image-alt" name="twitter:image:alt" content="PAPER_TITLE - Research Preview">
-
-  <!-- Academic/Research Specific -->
-  <meta id="meta-citation-title" name="citation_title" content="PAPER_TITLE">
-  <meta id="meta-citation-publication-date" name="citation_publication_date" content="2024">
-  <meta id="meta-citation-conference-title" name="citation_conference_title" content="CONFERENCE_NAME">
-  <meta id="meta-citation-pdf-url" name="citation_pdf_url" content="">
-  <!-- TODO: citation_author tags will be injected dynamically by render.js -->
-
-  <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-
-  <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="static/images/icon/RCI_LAB_LOGO.ico">
-  <link rel="apple-touch-icon" href="static/images/icon/RCI_LAB_LOGO.ico">
-
-  <!-- Critical CSS - Load synchronously -->
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-
-  <!-- Fonts - Optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
-
-  <!-- Existing template behavior -->
-  <script defer src="static/js/index.js"></script>
-
-  <!-- New runtime/data layer -->
-  <script defer src="static/js/content-schema.js"></script>
-  <script defer src="static/js/render.js"></script>
-
-  <!-- Structured Data for Academic Papers -->
-  <!-- TODO: Managed by render.js -->
-  <script id="structured-data-scholar" type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "PAPER_TITLE",
-    "description": "BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS",
-    "author": [],
-    "datePublished": "2024-01-01",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CONFERENCE_OR_JOURNAL_NAME"
-    },
-    "url": "",
-    "image": "",
-    "keywords": [],
-    "abstract": "FULL_ABSTRACT_TEXT_HERE",
-    "citation": "BIBTEX_CITATION_HERE",
-    "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "mainEntity": {
-      "@type": "WebPage",
-      "@id": ""
-    },
-    "about": []
-  }
-  </script>
-
-  <!-- Website/Organization Structured Data -->
-  <!-- TODO: Managed by render.js -->
-  <script id="structured-data-org" type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "INSTITUTION_OR_LAB_NAME",
-    "url": "",
-    "logo": "",
-    "sameAs": []
-  }
-  </script>
+  <title>POSSE: Efficient Multi-Floor Object Navigation by the Probability of Success</title>
+  <meta name="description" content="POSSE (Probability-of-Success Search): a training-free object-goal navigation agent that searches across floors and decides where to look and when to stop by the probability of success.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231c74e8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-template-version="1.0.0">
+<body>
 
-  <noscript>
-    <section class="section">
-      <div class="container is-max-desktop">
-        <div class="notification is-warning">
-          This project page uses JavaScript to render paper content from <code>static/data/content.json</code> and <code>static/data/lab.json</code>.
-        </div>
-      </div>
-    </section>
-  </noscript>
-
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <!-- More Works Dropdown -->
-  <!-- TODO: Lab-wide related works are managed via static/data/lab.json -->
-  <div id="more-works-container" class="more-works-container" data-section="moreWorks" hidden>
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4 id="more-works-title">More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div id="works-list" class="works-list" data-list="lab.moreWorks"></div>
+<nav class="nav" aria-label="Sections">
+  <div class="nav-in">
+    <a class="nav-brand" href="#top">POSSE</a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a><a href="#real">Real robot</a><a href="#sim">Simulation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a>
     </div>
   </div>
+</nav>
 
-  <main id="main-content">
+<header class="hero wrap" id="top">
+  <h1 class="wordmark">POSSE</h1>
+  <p class="expand">Probability-of-Success Search</p>
+  <p class="subtitle">Efficient Multi-Floor Object Navigation by the Probability of Success</p>
+  <p class="anon">Anonymous submission<br>Submitted to IEEE Robotics and Automation Letters (RA-L)</p>
+  <div class="links">
+    <span class="pill soon">Paper <small>soon</small></span>
+    <span class="pill soon">Code <small>soon</small></span>
+    <a class="pill dark" href="#real"><span class="tri">▶</span> Real-robot videos</a>
+    <a class="pill" href="#sim">Simulation videos</a>
+  </div>
 
-    <!-- Hero -->
-    <section class="hero" id="section-hero" data-section="hero" data-bg-mode="custom" data-bg-value="linear-gradient(to bottom, var(--background-highlight) 0%, #dbeafe 60%, #f7fbff 90%, #ffffff 100%)">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column has-text-centered">
+  <figure class="card fig hero-fig">
+    <img src="assets/img/teaser.png" width="2260" height="1077" alt="POSSE at a glance: the pipeline, the HM3D episode find a bed on cutaway renders of two floors, and SR and SPL against the best published training-free results">
+    <figcaption class="caption"><b>POSSE at a glance,</b> on the HM3D episode &ldquo;find a bed&rdquo;.
+      <span class="n rg">1</span>The agent heads for the frontier that reveals the most target mass per step.
+      <span class="n fl">2</span>The floor prior rates a bed upstairs at 1.00, so the agent leaves the start floor early and climbs.
+      <span class="n ob">3</span>A bed seen in a mirror has little 3D support, and the agent rejects it at once.
+      <span class="n ob">4</span>It stops 0.7&nbsp;m from the real bed and succeeds.</figcaption>
+  </figure>
 
-              <!-- TODO: Replace with your paper title -->
-              <h1 id="paper-title"
-                  class="title is-1 publication-title"
-                  data-field="paper.title"
-                  data-editable="text">
-                Academic Project Page
-              </h1>
+  <div class="stats">
+    <div class="stat"><div class="num">73.5<small>%</small></div><div class="lab">success rate on HM3D, 8.1 points above the runner-up among training-free methods</div></div>
+    <div class="stat"><div class="num">+9.9</div><div class="lab">points of SPL above the runner-up on HM3D, with +8.9 on MP3D and +9.1 on HSSD</div></div>
+    <div class="stat"><div class="num">+11.7</div><div class="lab">points of success rate above ASCENT on HM3D episodes whose target lies only on another floor</div></div>
+    <div class="stat"><div class="num">29<small>/30</small></div><div class="lab">real-robot trials in which a quadruped found the target across the floors of a building</div></div>
+  </div>
+</header>
 
-              <div id="publication-authors"
-                   class="is-size-5 publication-authors"
-                   data-list="paper.authors">
-                <!-- TODO: Replace with your paper authors and their personal links -->
-              </div>
-
-              <div class="is-size-5 publication-authors">
-                <!-- TODO: Replace with your institution and conference/journal info -->
-                <span id="publication-venue"
-                      class="author-block"
-                      data-field="paper.venueText"
-                      data-editable="text">
-                  Institution Name<br>Conference name and year
-                </span>
-
-                <!-- TODO: Remove this line if no equal contribution or corresponding author -->
-                <span id="contribution-note"
-                      class="eql-cntrb"
-                      data-field="paper.contributionNote"
-                      data-editable="text"
-                      hidden>
-                </span>
-              </div>
-
-              <div class="column has-text-centered">
-                <div id="publication-links"
-                     class="publication-links"
-                     data-list="paper.links">
-                  <!-- TODO: Buttons such as Paper / YouTube / Code / arXiv are rendered here -->
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
+<section id="overview">
+  <div class="wrap">
+    <div class="narrow">
+      <p class="eyebrow">01 / Overview</p>
+      <h2>Spend each step where success becomes more likely.</h2>
+      <p class="abstract">Real buildings have several floors, yet most training-free object-goal navigation agents are designed for one
+        floor, and their successful paths are about twice as long as the shortest ones. Following search theory, POSSE
+        (Probability-of-Success Search) spends each step where that probability can rise. It keeps one stratum per floor and leaves the
+        start floor at the first stairs when the target is more likely on the floor they lead to. It accepts a candidate when stopping
+        there is at least as likely to succeed as searching on, and it skips second looks that cannot change this comparison. On the way
+        there, it stops once walking on could add at most ε to its success probability. Except for an offline floor prior, these
+        probabilities come from the robot's map or the training splits, and POSSE trains no network. It achieves the highest success rate
+        and SPL among training-free methods on HM3D, MP3D, and HSSD, with SPL 8.9 to 9.9 points above published ones. On HM3D episodes
+        whose target lies only on another floor, its success rate is 11.7 points above that of the multi-floor agent ASCENT. On a
+        quadruped robot, it finds the target in 29 of 30 trials across the floors of a real building.</p>
+    </div>
+    <div class="levels">
+      <div class="level fl rv">
+        <span class="chip">Floor</span>
+        <p class="q">Which floor, and how?</p>
+        <p>One stratum per floor. A commonsense floor prior lets the robot leave the start floor at the first stairs when the target is
+          more likely elsewhere. It climbs on a map of walkable surfaces and descends at remembered drop-offs.</p>
       </div>
-    </section>
-    <!-- End Hero -->
-
-    <!-- Teaser video / image -->
-   <section class="hero teaser" id="section-teaser" data-section="teaser" data-bg-mode="fixed" data-bg-value="white" hidden>
-      <div class="container is-max-desktop">
-        <div class="hero-body" style="text-align: center;">
-
-          <!-- TODO: Replace with your teaser video -->
-          <div id="teaser-video-wrapper" hidden>
-            <video poster=""
-                   id="teaser-video"
-                   autoplay
-                   controls
-                   muted
-                   loop
-                   height="100%"
-                   preload="metadata"
-                   data-field="paper.teaser.video">
-              <!-- TODO: Add your video file path here -->
-              <source id="teaser-video-source" src="" type="video/mp4">
-            </video>
-          </div>
-
-          <!-- If you want to put a teaser image instead of video, keep this image block. -->
-          <div id="teaser-image-wrapper" hidden>
-            <img id="teaser-image"
-                 src="static/images/figures/placeholder.png"
-                 alt="Teaser image"
-                 data-field="paper.teaser.image"
-                 data-asset-kind="image"
-                 style="width: 100%; max-width: 1000px; display: block; margin: 0 auto; border-radius: 6px;">
-          </div>
-
-          <!-- TODO: Replace with your video(or img) description -->
-          <h2 id="teaser-caption"
-              class="subtitle has-text-centered"
-              data-field="paper.teaser.caption"
-              data-editable="text"
-              style="margin-top: 1.5rem; font-size: 0.95rem; line-height: 1.5;">
-            Put video(or img) description here!
-          </h2>
-        </div>
+      <div class="level rg rv">
+        <span class="chip">Region</span>
+        <p class="q">Where to look next?</p>
+        <p>Within a floor, the robot goes where the most unexamined target mass comes into view per step, comparing orders of two
+          frontiers instead of single frontiers.</p>
       </div>
-    </section>
-    <!-- End teaser video / image -->
-
-    <!-- Paper abstract -->
-    <section class="section hero" id="section-abstract" data-section="abstract" data-bg-mode="auto">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 id="abstract-title" class="title is-3" hidden>Abstract</h2>
-            <div class="content has-text-justified">
-              <!-- TODO: Replace with your paper abstract -->
-              <p id="paper-abstract"
-                 data-field="paper.abstract.text"
-                 data-editable="textarea">
-                This is a placeholder abstract for the RCILab paper page template. Replace this text with the actual abstract of your paper.
-              </p>
-            </div>
-          </div>
-        </div>
+      <div class="level ob rv">
+        <span class="chip">Object</span>
+        <p class="q">Stop, look again, or guess?</p>
+        <p>The robot accepts a candidate once stopping at it is at least as likely to succeed as searching on. It skips looks that
+          cannot change this decision and ends its approach as soon as walking on cannot help.</p>
       </div>
-    </section>
-    <!-- End paper abstract -->
+    </div>
+  </div>
+</section>
 
-    <!-- Image carousel -->
-    <section class="hero is-small" id="section-image-carousel" data-section="imageCarousel" data-bg-mode="auto" hidden>
-      <div class="hero-body">
-        <div class="container">
-          <h2 id="image-carousel-title" class="title is-3 has-text-centered" hidden></h2>
-          <div id="results-carousel" class="carousel results-carousel" data-list="paper.figureCarousel.items">
-            <!-- TODO: Replace with your research result images -->
-          </div>
+<section id="real" class="band">
+  <div class="wrap">
+    <p class="eyebrow">02 / Real-world demonstrations</p>
+    <h2>Six targets on three floors of a real building.</h2>
+    <p class="lede">POSSE runs on a Unitree A2-PRO quadruped with a RealSense D435i RGB&#8209;D camera. The target is on the start floor,
+      one floor above, or one floor below, and the robot is told only its name. Each video shows one trial at 4× speed: a rear view,
+      the robot's view with SAM&nbsp;3 masks, depth, and the map built on the way.</p>
+    <div class="legend" aria-label="Mask colours">
+      <span><i style="background:var(--stairs)"></i>stairs</span>
+      <span><i style="background:#f0aa0a"></i>candidate</span>
+      <span><i style="background:var(--ok)"></i>accepted target</span>
+    </div>
+
+    <p class="group">One floor up <small>the floor prior rates both targets upstairs at 0.67</small></p>
+    <div class="demos">
+      <figure class="demo rv">
+        <div class="vid real"><video src="media/real/study_chair.mp4" poster="media/real/study_chair.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the study chair trial"><span></span></button></div>
+        <figcaption><b>Study chair</b><span class="res">5/5 trials, SPL 86.8</span></figcaption>
+      </figure>
+      <figure class="demo rv">
+        <div class="vid real"><video src="media/real/cheval_mirror.mp4" poster="media/real/cheval_mirror.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the cheval mirror trial"><span></span></button></div>
+        <figcaption><b>Cheval mirror</b><span class="res">5/5 trials, SPL 97.5</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="group">One floor down <small>the floor prior rates both targets downstairs at 0.83</small></p>
+    <div class="demos">
+      <figure class="demo rv">
+        <div class="vid real"><video src="media/real/umbrella.mp4" poster="media/real/umbrella.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the umbrella trial"><span></span></button></div>
+        <figcaption><b>Umbrella</b><span class="res">4/5 trials, SPL 61.8</span></figcaption>
+      </figure>
+      <figure class="demo rv">
+        <div class="vid real"><video src="media/real/bean_bag_chair.mp4" poster="media/real/bean_bag_chair.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the bean bag chair trial"><span></span></button></div>
+        <figcaption><b>Bean bag chair</b><span class="res">5/5 trials, SPL 76.7</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="group">Same floor <small>the robot never leaves the start floor</small></p>
+    <div class="demos">
+      <figure class="demo rv">
+        <div class="vid real"><video src="media/real/trash_can.mp4" poster="media/real/trash_can.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the trash can trial"><span></span></button></div>
+        <figcaption><b>Trash can</b><span class="res">5/5 trials, SPL 76.4</span></figcaption>
+      </figure>
+      <figure class="demo rv">
+        <div class="vid real"><video src="media/real/fire_extinguisher.mp4" poster="media/real/fire_extinguisher.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the fire extinguisher trial"><span></span></button></div>
+        <figcaption><b>Fire extinguisher</b><span class="res">5/5 trials, SPL 93.7</span></figcaption>
+      </figure>
+    </div>
+    <p class="note">The decision rules and their HM3D constants are unchanged on the robot. The camera model, the robot radius, and
+      the height that separates floors are set for the robot and the building. A trial succeeds if the robot stops within 1&nbsp;m of
+      the visible target within 500 steps.</p>
+  </div>
+</section>
+
+<section id="sim">
+  <div class="wrap">
+    <p class="eyebrow">03 / Simulation</p>
+    <h2>The same rules on three benchmarks.</h2>
+    <p class="lede">Validation episodes of HM3D, MP3D, and HSSD in Habitat, redrawn from the recorded poses of the evaluated runs.
+      The robot's view carries the SAM&nbsp;3 masks of stairs and of the target candidate, which turns green once accepted and red
+      once rejected. The first two videos compare POSSE with VLFM&nbsp;+ our perception from the same start pose.</p>
+    <div class="legend" aria-label="Mask colours">
+      <span><i style="background:var(--stairs)"></i>stairs</span>
+      <span><i style="background:#f0aa0a"></i>candidate</span>
+      <span><i style="background:var(--ok)"></i>accepted</span>
+      <span><i style="background:#d43a30"></i>rejected</span>
+    </div>
+    <div class="demos" id="sim-grid">
+      <figure class="demo wide rv">
+        <div class="vid"><video src="media/sim/hm3d_bed_mirror.mp4" poster="media/sim/hm3d_bed_mirror.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the HM3D episode with a bed in a mirror"><span></span></button></div>
+        <figcaption><span><span class="tag">HM3D</span><b>Find a bed, two floors up, past a mirror</b></span><span class="res">124 steps, SPL 0.83</span>
+          <p>The episode of the figure above. Both agents start on floor 2, and the beds are on floors 1 and 3. POSSE recognizes the
+            stairs, leaves the start floor because the floor prior rates a bed upstairs at 1.00, rejects a bed reflected in a mirror at
+            once, and stops on the way to the real bed. VLFM&nbsp;+ our perception, which has VLFM's decisions and the same detector,
+            stops at step 127 without detecting a bed.</p></figcaption>
+      </figure>
+      <figure class="demo rv">
+        <div class="vid"><video src="media/sim/hm3d_bed_upstairs.mp4" poster="media/sim/hm3d_bed_upstairs.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the HM3D episode with all beds upstairs"><span></span></button></div>
+        <figcaption><span><span class="tag">HM3D</span><b>Find a bed, every bed upstairs</b></span><span class="res">128 steps, SPL 0.92</span>
+          <p>Both agents start on floor 1, and all four beds are on floor 2. POSSE decides to leave floor 1 at step 27, reaches floor 2
+            at step 88, and stops at a bed. VLFM&nbsp;+ our perception stays on floor 1 for all 500 steps.</p></figcaption>
+      </figure>
+      <figure class="demo rv">
+        <div class="vid"><video src="media/sim/hm3d_couch_downstairs.mp4" poster="media/sim/hm3d_couch_downstairs.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the HM3D episode with a couch downstairs"><span></span></button></div>
+        <figcaption><span><span class="tag">HM3D</span><b>Find a couch, every couch downstairs</b></span><span class="res">159 steps, SPL 0.88</span>
+          <p>The start floor has no couch. POSSE explores it, follows a frontier down the stairs, and reaches the lower floor at
+            step 133, where it first detects a couch. It accepts the candidate at step 156 and stops on the way three steps later.</p></figcaption>
+      </figure>
+      <figure class="demo rv">
+        <div class="vid"><video src="media/sim/mp3d_gym_upstairs.mp4" poster="media/sim/mp3d_gym_upstairs.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the MP3D episode with gym equipment upstairs"><span></span></button></div>
+        <figcaption><span><span class="tag">MP3D</span><b>Find gym equipment, one floor up</b></span><span class="res">150 steps, SPL 0.75</span>
+          <p>The start floor has no gym equipment. At step 97, POSSE recognizes the stairs and leaves the start floor because the
+            floor prior rates gym equipment upstairs at 0.75. It reaches the upper floor at step 141, accepts a candidate at step 144,
+            and stops at step 150.</p></figcaption>
+      </figure>
+      <figure class="demo rv">
+        <div class="vid"><video src="media/sim/hssd_tv.mp4" poster="media/sim/hssd_tv.jpg" playsinline preload="none"></video>
+          <button class="play" type="button" aria-label="Play the HSSD episode with a TV"><span></span></button></div>
+        <figcaption><span><span class="tag">HSSD</span><b>Find a TV, accepted from 6&nbsp;m away</b></span><span class="res">86 steps, SPL 0.91</span>
+          <p>A single-floor house whose only TV is 12.7&nbsp;m from the start. POSSE detects the TV at step 57 and accepts it from
+            6.1&nbsp;m away, where stopping at it is already as likely to succeed as searching on. It stops on the way at step 86.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="band">
+  <div class="wrap">
+    <p class="eyebrow">04 / Method</p>
+    <h2>Three levels, one criterion.</h2>
+    <p class="lede">Search theory values a search plan by its probability of success, POS&nbsp;=&nbsp;POC&nbsp;×&nbsp;POD: the probability
+      that an area contains the object times the probability of detecting it there. Effort goes where POS rises fastest, and effort
+      that cannot raise POS is not spent. POSSE makes every decision of the search by this criterion.</p>
+    <figure class="card fig rv">
+      <img src="assets/img/overview.png" width="2315" height="899" alt="Overview of POSSE: input, frozen perception, floor-stratified belief, decisions by the probability of success at the floor, region, and object levels, and execution by a frozen point-goal policy">
+      <figcaption class="caption"><b>Overview of POSSE.</b> Frozen perception (SAM&nbsp;3 with C-RADIOv4) segments the target in every
+        RGB&#8209;D frame, here a bed seen in a mirror and the real bed. Lifted into 3D, the reflection forms a flat cluster with little
+        support and the real bed a solid one. POSSE keeps one belief stratum per floor, and three levels read these beliefs. The
+        active level hands a point goal to a frozen point-goal policy.</figcaption>
+    </figure>
+    <ul class="steps">
+      <li style="--c:var(--floor)"><b>When to leave a floor</b>When stairs to an unvisited floor first appear on the start floor, the
+        robot leaves if the floor prior <i>P</i>(<i>c</i>,&nbsp;<i>d</i>) exceeds 1/2. The prior is the probability that the target is on
+        the floor the stairs reach, obtained once offline from Qwen3-VL-8B.</li>
+      <li style="--c:var(--floor)"><b>Climbing and descending</b>Upward-facing surfaces seen in depth become a map of walkable spans, and
+        the robot replans at every step toward the highest reachable one. Seen from above, stairs are rarely recognized, so the robot
+        also remembers drop-offs and descends there once the floor is exhausted.</li>
+      <li style="--c:var(--region)"><b>Where to look next</b>A cell in view <i>n</i> times without a detection keeps the mass
+        1/(<i>n</i>+1), because the detector can miss. The robot scores orders of two frontiers by the mass that comes into view per
+        step and pursues the first frontier of the best order.</li>
+      <li style="--c:var(--object)"><b>Accepting a candidate</b>A stop at a candidate with 3D support <i>r</i> succeeds with probability
+        π(<i>r</i>). The robot accepts if π(<i>r</i>)&nbsp;≥&nbsp;<i>V<sub>a</sub></i>(<i>t</i>), the success rate of searching on,
+        measured per step on training runs. This bar falls as the deadline nears.</li>
+      <li style="--c:var(--object)"><b>Looking again only if it can change the decision</b>A second look costs steps. If the candidate
+        could not reach the bar even after the look, the look cannot change the decision, and the robot rejects the candidate at once.</li>
+      <li style="--c:var(--object)"><b>Stopping on the way</b>The robot ends its approach to an accepted candidate at the first step at
+        which a stop succeeds with probability at least 1&nbsp;−&nbsp;ε if the candidate is true. Walking on could then add at most ε.</li>
+    </ul>
+    <figure class="card fig mid rv" style="margin-top:34px">
+      <img src="assets/img/floor_module.png" width="2260" height="1009" alt="Floor-level components: going up on walkable spans, and going down via drop cells">
+      <figcaption class="caption"><b>Floor-level components.</b> <i>Top, going up:</i> upward surfaces seen in depth become walkable
+        spans, and the agent replans at every step toward the highest reachable span, climbing via the landing.
+        <i>Bottom, going down:</i> from a level camera the downward stairs are barely visible, but depth points below the feet enter
+        the map as drop cells, and the agent descends via the nearest group of them once the floor is exhausted.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <p class="eyebrow">05 / Results</p>
+    <h2>Highest SR and SPL among training-free methods on three benchmarks.</h2>
+    <p class="lede">All validation episodes of HM3D (2,000), MP3D (2,195), and HSSD (1,248) in Habitat. SR and SPL in percent.
+      POSSE's SR is 8.1, 7.2, and 6.7 points above the runner-up in SR, and its SPL is 9.9, 8.9, and 9.1 points above the runner-up
+      in SPL.</p>
+
+    <p class="ttitle">Comparison with prior methods</p>
+    <div class="card table-wrap rv">
+      <table class="res h2 main">
+        <thead>
+          <tr><th></th><th></th><th></th><th></th><th colspan="2">HM3D</th><th colspan="2">MP3D</th><th colspan="2">HSSD</th></tr>
+          <tr><th>Method</th><th style="text-align:left">Venue</th><th>TF</th><th>MF</th><th>SR</th><th>SPL</th><th>SR</th><th>SPL</th><th>SR</th><th>SPL</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VoroNav</td><td class="v">ICML'24</td><td class="yes">✓</td><td></td><td>42.0</td><td>26.0</td><td>–</td><td>–</td><td>41.0</td><td>23.2</td></tr>
+          <tr><td>VLFM</td><td class="v">ICRA'24</td><td class="yes">✓</td><td></td><td>52.5</td><td>30.4</td><td>36.4</td><td>17.5</td><td>–</td><td>–</td></tr>
+          <tr><td>SG-Nav</td><td class="v">NeurIPS'24</td><td class="yes">✓</td><td></td><td>54.0</td><td>24.9</td><td>40.2</td><td>16.0</td><td>–</td><td>–</td></tr>
+          <tr><td>MFNP</td><td class="v">ICRA'25</td><td class="yes">✓</td><td class="yes">✓</td><td>58.3</td><td>26.7</td><td>41.1</td><td>15.4</td><td>–</td><td>–</td></tr>
+          <tr><td>ApexNav</td><td class="v">RA-L'25</td><td class="yes">✓</td><td></td><td>59.6</td><td>33.0</td><td>39.2</td><td>17.8</td><td>–</td><td>–</td></tr>
+          <tr><td>BeliefMapNav</td><td class="v">NeurIPS'25</td><td class="yes">✓</td><td></td><td>61.4</td><td>30.6</td><td>37.3</td><td>17.6</td><td>65.2</td><td>32.1</td></tr>
+          <tr><td>ASCENT</td><td class="v">RA-L'26</td><td class="yes">✓</td><td class="yes">✓</td><td class="u">65.4</td><td>33.5</td><td>44.5</td><td>15.5</td><td>–</td><td>–</td></tr>
+          <tr><td>PSG-Nav*</td><td class="v">ICML'26</td><td class="yes">✓</td><td></td><td>63.5</td><td>31.2</td><td>43.3</td><td>17.6</td><td>66.1</td><td>32.2</td></tr>
+          <tr><td>Wu et al.</td><td class="v">ECCV'26</td><td class="yes">✓</td><td></td><td>61.6</td><td class="u">33.9</td><td class="u">45.9</td><td class="u">19.6</td><td class="u">69.9</td><td class="u">36.4</td></tr>
+          <tr class="sep"><td>CompassNav</td><td class="v">ICLR'26</td><td class="no">×</td><td></td><td>56.6</td><td>27.6</td><td>42.0</td><td>17.5</td><td>–</td><td>–</td></tr>
+          <tr><td>TrajRAG</td><td class="v">CVPR'26</td><td class="no">×</td><td></td><td>62.5</td><td>33.9</td><td>42.6</td><td>18.0</td><td>–</td><td>–</td></tr>
+          <tr class="ours"><td>POSSE (ours)</td><td class="v">–</td><td class="yes">✓</td><td class="yes">✓</td><td>73.5</td><td>43.8</td><td>53.1</td><td>28.5</td><td>76.6</td><td>45.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">TF: training-free (no network trained or fine-tuned on object-goal navigation data). MF: multi-floor (explicit
+      mechanism for changing floors). Representative peer-reviewed methods with results on full validation splits. Results are from
+      the papers. *: zero-shot variant. –: not reported. Among training-free methods, best in bold and second underlined.</p>
+
+    <div class="two block">
+      <div>
+        <p class="ttitle">Same-floor and other-floor episodes on HM3D</p>
+        <div class="card table-wrap rv">
+          <table class="res h2">
+            <thead>
+              <tr><th></th><th colspan="2">Same floor</th><th colspan="2">Other floor</th><th colspan="2">All</th></tr>
+              <tr><th>Method</th><th>SR</th><th>SPL</th><th>SR</th><th>SPL</th><th>SR</th><th>SPL</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>VLFM</td><td>64.6</td><td>37.3</td><td>0.4</td><td>0.1</td><td>52.8</td><td>30.5</td></tr>
+              <tr><td>MFNP</td><td>68.4</td><td>30.5</td><td>13.4</td><td>9.8</td><td>58.3</td><td>26.7</td></tr>
+              <tr><td>ASCENT</td><td>72.6</td><td>37.7</td><td>33.3</td><td>14.9</td><td>65.4</td><td>33.5</td></tr>
+              <tr class="ours"><td>POSSE (ours)</td><td>79.9</td><td>47.3</td><td>45.0</td><td>28.1</td><td>73.5</td><td>43.8</td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="tnote">Other floor: no instance of the target category on the start floor, with floors assigned as in ASCENT (367 of
+          2,000 episodes). Other methods: values reported by ASCENT, including its re-run of VLFM.</p>
       </div>
-    </section>
-    <!-- End image carousel -->
-
-    <!-- Youtube video -->
-     <section class="hero is-small" id="section-youtube" data-section="youtube" data-bg-mode="auto" hidden>
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column is-four-fifths has-text-centered">
-              <h2 class="title is-3" id="youtube-section-title" hidden></h2>
-
-              <div style="max-width: 960px; margin: 0 auto;">
-                <div class="publication-video">
-                  <iframe id="youtube-embed"
-                          src=""
-                          data-field="paper.youtube.embedUrl"
-                          frameborder="0"
-                          allow="autoplay; encrypted-media"
-                          allowfullscreen>
-                  </iframe>
-                </div>
-              </div>
-
-            </div>
-          </div>
+      <div>
+        <p class="ttitle">Ablation on HM3D</p>
+        <div class="card table-wrap rv">
+          <table class="res">
+            <thead>
+              <tr><th>Variant</th><th>SR</th><th>SPL</th><th>Other floor SR</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>VLFM + our perception</td><td>56.4</td><td>35.2</td><td>5.2</td></tr>
+              <tr class="sep"><td>w/o floor level</td><td>65.0</td><td>39.5</td><td>6.5</td></tr>
+              <tr><td>w/o region level</td><td>71.3</td><td>40.3</td><td>39.2</td></tr>
+              <tr><td>w/o object level</td><td>66.9</td><td>42.0</td><td>39.0</td></tr>
+              <tr class="ours"><td>POSSE (full)</td><td>73.5</td><td>43.8</td><td>45.0</td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="tnote">Each w/o row replaces one whole level with its VLFM counterpart and is re-run on all 2,000 HM3D episodes.
+          The first row keeps all of VLFM's decisions and replaces only its perception with ours. Other floor SR: over the 367
+          episodes whose target lies only on another floor.</p>
       </div>
-    </section>
-    <!-- End youtube video -->
+    </div>
+  </div>
+</section>
 
-    <!-- Video carousel -->
-    <section class="hero is-small" id="section-video-carousel" data-section="videoCarousel" data-bg-mode="auto" hidden>
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column is-four-fifths has-text-centered">
-              <h2 id="video-carousel-title" class="title is-3" hidden></h2>
-
-              <div style="max-width: 960px; margin: 0 auto;">
-                <div id="video-carousel" class="carousel results-carousel" data-list="paper.videoCarousel.items">
-                  <!-- TODO: Replace with your carousel videos -->
-                </div>
-              </div>
-
-            </div>
-          </div>
+<section id="deploy" class="band">
+  <div class="wrap">
+    <p class="eyebrow">06 / Real-world deployment</p>
+    <h2>29 of 30 trials across the floors of a building.</h2>
+    <p class="lede">Each of six targets is searched five times from a fixed start position. All six are open-vocabulary names, and four
+      are outside the benchmark categories. Point-LIO on the robot's built-in lidar provides the pose, and a remote GPU server runs
+      perception and the policy over Wi-Fi. The robot walks stairs with its built-in gait.</p>
+    <div class="two">
+      <div>
+        <div class="card table-wrap rv">
+          <table class="res">
+            <thead>
+              <tr><th>Floor</th><th style="text-align:left">Target</th><th>SR</th><th>SPL</th><th>TD (m)</th><th>TT (s)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="grp">Same floor</td><td style="text-align:left">Trash can</td><td>5/5</td><td>76.4</td><td>24.42</td><td>185.3</td></tr>
+              <tr><td></td><td style="text-align:left">Fire extinguisher</td><td>5/5</td><td>93.7</td><td>15.29</td><td>122.0</td></tr>
+              <tr><td class="grp">Upstairs</td><td style="text-align:left">Study chair</td><td>5/5</td><td>86.8</td><td>26.00</td><td>220.9</td></tr>
+              <tr><td></td><td style="text-align:left">Cheval mirror</td><td>5/5</td><td>97.5</td><td>23.60</td><td>157.1</td></tr>
+              <tr><td class="grp">Downstairs</td><td style="text-align:left">Umbrella</td><td>4/5</td><td>61.8</td><td>30.70</td><td>222.5</td></tr>
+              <tr><td></td><td style="text-align:left">Bean bag chair</td><td>5/5</td><td>76.7</td><td>25.01</td><td>223.5</td></tr>
+              <tr class="ours"><td>Overall</td><td></td><td>29/30</td><td>82.1</td><td>23.94</td><td>187.4</td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="tnote">SR: successful trials. SPL in percent, with failures counted as zero. For SPL, the shortest path is the length
+          of a teleoperated walk along the shortest route. TD, TT: traveled distance and time, averaged over successful trials.</p>
       </div>
-    </section>
-    <!-- End video carousel -->
-
-    <!-- Paper poster -->
-    <section class="hero is-small" id="section-poster" data-section="poster" data-bg-mode="auto" hidden>
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column is-four-fifths has-text-centered">
-              <h2 class="title is-3" id="poster-title" hidden></h2>
-
-              <!-- TODO: Replace with your poster PDF -->
-              <div style="text-align: center;">
-                <iframe id="poster-iframe"
-                        src=""
-                        data-field="paper.poster.pdf"
-                        style="width: 100%; max-width: 900px; aspect-ratio: 210 / 260; border: none; display: block; margin: 0 auto;">
-                </iframe>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="facts" style="grid-template-columns:1fr;margin-top:0">
+        <div class="fact"><div class="num">19<small>/20</small></div><div class="lab">trials succeeded with the target on another floor. In 19 of these 20 trials, the robot headed for the stairs within its first 26 steps.</div></div>
+        <div class="fact"><div class="num">82.1<small>%</small></div><div class="lab">SPL over all 30 trials. The robot never left the start floor for the two same-floor targets.</div></div>
+        <div class="fact"><div class="num">0.39<small>s</small></div><div class="lab">per decision on the server, of which SAM&nbsp;3 takes 0.29&nbsp;s.</div></div>
       </div>
-    </section>
-    <!-- End paper poster -->
+    </div>
+    <figure class="card fig rv" style="margin-top:34px">
+      <img src="assets/img/real.png" width="2260" height="840" alt="POSSE on a Unitree A2-PRO: an upstairs trial for a study chair and a downstairs trial for an umbrella, each scene with a rear view, the map of the current floor, and the robot's view">
+      <figcaption class="caption"><b>POSSE on a Unitree A2-PRO.</b> <i>Top:</i> the floor prior rates a study chair upstairs at 0.67, so
+        the robot heads for the stairs seen in its initial scan, climbs, and stops at the chair. <i>Bottom:</i> it rates an umbrella
+        downstairs at 0.83, and the robot descends and stops at the umbrella. Each scene shows a rear view, the map of the current
+        floor, and the robot's view with SAM&nbsp;3 masks.</figcaption>
+    </figure>
+  </div>
+</section>
 
-    <!-- BibTex citation -->
-    <section class="section" id="BibTeX" data-section="bibtex" data-bg-mode="auto">
-      <div class="container is-max-desktop content">
-        <div class="bibtex-header">
-          <h2 id="bibtex-title" class="title" hidden>BibTeX</h2>
-          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-            <i class="fas fa-copy"></i>
-            <span class="copy-text">Copy</span>
-          </button>
-        </div>
-        <pre id="bibtex-code"
-             data-field="paper.bibtex.content"
-             data-editable="textarea"><code>@article{YourPaperKey2024,
-  title={Your Paper Title Here},
-  author={First Author and Second Author and Third Author},
-  journal={Conference/Journal Name},
-  year={2024},
-  url={https://your-domain.com/your-project-page}
+<section id="bibtex">
+  <div class="wrap narrow">
+    <p class="eyebrow">07 / BibTeX</p>
+    <div class="bib">
+      <button class="copy" type="button">Copy</button>
+<pre><code>@article{posse2026,
+  title   = {Efficient Multi-Floor Object Navigation by the Probability of Success},
+  author  = {Anonymous},
+  journal = {IEEE Robotics and Automation Letters},
+  note    = {Submitted},
+  year    = {2026}
 }</code></pre>
-      </div>
-    </section>
-    <!-- End BibTex citation -->
-
-
-    <!-- People -->
-    <section class="section hero" id="section-people" data-section="people" data-bg-mode="auto" hidden>
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column is-four-fifths has-text-centered">
-            <h2 id="people-title" class="title is-3" hidden></h2>
-
-            <!-- 4명 이하 -->
-            <div id="people-grid"
-                class="columns is-centered is-multiline is-variable is-6"
-                hidden>
-            </div>
-
-            <!-- 5명 이상 -->
-            <div id="people-carousel-wrapper" class="people-carousel-wrapper" hidden>
-              <button id="people-prev" class="slider-navigation-previous is-hidden" type="button" aria-label="Previous people">
-                &#10094;
-              </button>
-
-              <div class="people-carousel-viewport">
-                <div id="people-track" class="people-carousel-track"></div>
-              </div>
-
-              <button id="people-next" class="slider-navigation-next is-hidden" type="button" aria-label="Next people">
-                &#10095;
-              </button>
-            </div>
-
-            <div id="people-pagination" class="people-pagination slider-pagination" hidden></div>
-          </div> 
-        </div>
-      </div>
-    </section>
-    <!-- End People -->
-
-
-  </main>
-
-  <!-- =========================================================
-       Templates for runtime rendering
-       - Central manager can also use these field/list bindings
-       ========================================================= -->
-
-  <template id="author-template">
-    <span class="author-block">
-      <a class="author-link" href="#" target="_blank" rel="noopener"></a><sup class="author-mark" hidden></sup><span class="author-comma">,</span>
-    </span>
-  </template>
-
-  <template id="link-button-template">
-    <span class="link-block">
-      <a href="#"
-         target="_blank"
-         class="external-link button is-normal is-rounded is-dark"
-         rel="noopener">
-        <span class="icon"></span>
-        <span class="button-text"></span>
-      </a>
-    </span>
-  </template>
-
-  <template id="work-item-template">
-    <a href="#"
-       class="work-item"
-       target="_blank"
-       rel="noopener">
-      <div class="work-info">
-        <h5 class="work-title">Paper Title</h5>
-        <p class="work-description">Brief description of the work and its main contribution.</p>
-        <span class="work-venue">Conference/Journal 2024</span>
-      </div>
-      <i class="fas fa-external-link-alt"></i>
-    </a>
-  </template>
-
-  <template id="figure-carousel-item-template">
-    <div class="item">
-      <img class="carousel-image"
-           src="static/images/figures/placeholder.png"
-           alt="Research result visualization"
-           loading="lazy">
-      <h2 class="subtitle has-text-centered carousel-caption">Figure description.</h2>
     </div>
-  </template>
+  </div>
+</section>
 
-  <template id="video-carousel-item-template">
-    <div class="item">
-      <video class="carousel-video"
-             poster=""
-             controls
-             muted
-             loop
-             height="100%"
-             preload="metadata"
-             style="display: block; margin: 0 auto;">
-        <source class="carousel-video-source" src="" type="video/mp4">
-      </video>
-      <h2 class="subtitle has-text-centered carousel-video-caption" hidden></h2>
-    </div>
-  </template>
+<footer>
+  <div class="wrap">Anonymous submission</div>
+</footer>
 
-  <template id="person-template">
-    <div class="column is-one-quarter">
-      <div class="people-grid-card has-text-centered">
-        <a class="person-image-link" href="#" target="_blank" rel="noopener">
-          <img class="person-image"
-              src="static/images/people/placeholder.png"
-              alt="Person"
-              style="width: 100%; max-width: 220px; aspect-ratio: 3 / 4; object-fit: cover; margin: 0 auto; display: block;">
-        </a>
-        <p style="margin-top: 12px;">
-          <a class="person-link" href="#" target="_blank" rel="noopener">Person Name</a>
-        </p>
-      </div>
-    </div>
-  </template>
-
-  <template id="person-carousel-card-template">
-    <div class="people-card has-text-centered">
-      <a class="person-image-link" href="#" target="_blank" rel="noopener">
-        <img class="person-image"
-            src="static/images/people/placeholder.png"
-            alt="Person">
-      </a>
-      <p class="people-card-name">
-        <a class="person-link" href="#" target="_blank" rel="noopener">Person Name</a>
-      </p>
-    </div>
-  </template>
-
-  <footer class="footer" data-bg-mode="auto">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This page was built using the
-              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">
-                Academic Project Page Template
-              </a>
-              which was adopted from the
-              <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>
-              project page. You are free to borrow the source code of this website, we just ask that you link back to the original template in the footer.
-              <br><br>
-              This RCILab template adapts the original template for reusable lab-wide paper pages.
-              <br><br>
-              This website template is licensed under a
-              <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
-                Creative Commons Attribution-ShareAlike 4.0 International License
-              </a>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Statcounter tracking code -->
-  <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-  <!-- End of Statcounter Code -->
-
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
+<script defer src="assets/js/site.js"></script>
 </body>
 </html>
